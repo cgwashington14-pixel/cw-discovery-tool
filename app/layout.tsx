@@ -11,9 +11,9 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: 'CW Discovery Tool — State & Local Government',
+  title: 'Maestro Portal — Public Sector Workflow Launcher',
   description:
-    'DocuSign IAM workflow discovery wizard for Solutions Consultants. Map customer approval processes and identify where DocuSign can drive the most impact.',
+    'DocuSign Maestro workflow launcher for state & local government. Pre-filled templates for procurement, legal review, approvals, grants, permitting, and compliance.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
