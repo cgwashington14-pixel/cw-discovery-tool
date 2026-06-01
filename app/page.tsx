@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
   FileSearch, GitMerge, PenLine, ArrowRight, Zap, Shield, Database, Workflow,
   Sparkles, Building2, Users, ChevronRight, Star,
@@ -112,6 +113,13 @@ export default function HomePage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <Link
+              href="/workflow-builder"
+              className="flex items-center gap-1.5 text-xs font-bold text-[#4F46E5] bg-[#EEF2FF] border-2 border-[#C7D2FE] px-3 py-1.5 rounded-full hover:bg-[#4F46E5] hover:text-white hover:border-[#4F46E5] transition-all"
+            >
+              <Workflow className="w-3.5 h-3.5" />
+              Workflow Builder
+            </Link>
             <span className="text-xs font-bold text-[#7C3AED] bg-[#F5F3FF] border-2 border-[#DDD6FE] px-3 py-1.5 rounded-full">
               ⚡ DocuSign IAM
             </span>
