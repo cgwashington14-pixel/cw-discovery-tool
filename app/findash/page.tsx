@@ -8,7 +8,7 @@ async function fetchQuotes(tickers: string[]) {
   const results = await Promise.allSettled(
     tickers.map(async (ticker) => {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3002"}/api/market/${ticker}`,
+        `${process.env.NEXT_PUBLIC_APP_URL ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3002")}/api/market/${ticker}`,
         { cache: "no-store" }
       );
       if (!res.ok) return null;

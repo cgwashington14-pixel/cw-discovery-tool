@@ -4,7 +4,7 @@ import AIAnalysis from "@/components/findash/AIAnalysis";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 
 async function getStockData(ticker: string) {
-  const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3002";
+  const base = process.env.NEXT_PUBLIC_APP_URL ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3002");
   const [marketRes, financialsRes] = await Promise.all([
     fetch(`${base}/api/market/${ticker}`, { cache: "no-store" }),
     fetch(`${base}/api/financials/${ticker}`, { cache: "no-store" }),
