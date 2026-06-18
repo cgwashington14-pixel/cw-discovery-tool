@@ -90,7 +90,7 @@ export async function GET() {
     }
 
     const data = await res.json();
-    const templates = (data.envelopeTemplates ?? []).map((t: Record<string, string>) => ({
+    const templates = (data.envelopeTemplates ?? []).map((t: Record<string, unknown>) => ({
       templateId: t.templateId,
       name: t.name,
       pageCount: t.pageCount,
@@ -98,9 +98,9 @@ export async function GET() {
       lastUsed: t.lastUsed,
       shared: t.shared === 'true',
       isDocGenTemplate: t.isDocGenTemplate === 'true',
-      emailSubject: t.emailSubject ?? '',
-      owner: t.owner?.userName ?? '',
-      folderName: t.folderName ?? '',
+      emailSubject: (t.emailSubject as string) ?? '',
+      owner: (t.owner as Record<string, string>)?.userName ?? '',
+      folderName: (t.folderName as string) ?? '',
     }));
 
     return NextResponse.json({ templates, source: 'live' });
